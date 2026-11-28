@@ -1,0 +1,17 @@
+# Neurotic Hedgehogs — proprietary, license-not-sale
+
+Copyright (c) Neurotic Hedgehogs. All rights reserved.
+
+The `action.yml` manifest and documentation in this repository are provided so you
+can install and configure the Neurotic Hedgehogs GitHub Action. The Action's
+container image, engines, agents and all related software are proprietary and
+licensed, not sold, under the Neurotic Hedgehogs Terms of Service
+(https://neurotic-hedgehogs.com/terms).
+
+Authorized use only: running this Action against repositories and preview
+deployments you own or are authorized to test. You may not copy, modify,
+redistribute, extract, reverse engineer or reuse any part of the Action image or
+its contents outside that authorized use. Unauthorized scanning of systems you do
+not own is a crime in most jurisdictions.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

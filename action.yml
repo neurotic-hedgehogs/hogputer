@@ -1,0 +1,52 @@
+name: "Neurotic Hedgehogs"
+description: "Mad science inside your CI runner"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  api-key:
+    description: "Your Neurotic Hedgehogs API key. Store it as the HEDGEHOGS_API_KEY repository secret."
+    required: true
+  api-url:
+    description: "Neurotic Hedgehogs API base URL."
+    required: false
+    default: "https://neurotic-hedgehogs.com"
+  github-token:
+    description: "Token used to comment on the pull request."
+    required: false
+    default: ${{ github.token }}
+  budget:
+    description: "Probe budget per run — an effort cap, not a charge."
+    required: false
+    default: "500"
+  target:
+    description: "auto | local | <url> — base URL of the app under test in the runner."
+    required: false
+    default: "auto"
+  entry_points:
+    description: "Comma-separated paths the probes are seeded from, e.g. '/,/api/echo'."
+    required: false
+    default: "/"
+  spec_urls:
+    description: "Comma-separated same-host API spec URLs (OpenAPI/Swagger) to seed discovery from."
+    required: false
+    default: "/openapi.json,/swagger.json"
+  allow_writes:
+    description: "true = probes may POST/PUT/PATCH/DELETE; false = read-only safe mode."
+    required: false
+    default: "true"
+
+outputs:
+  findings:
+    description: "Count of issues reported."
+  status:
+    description: "passed | warned | skipped | error — informational only; the Action always exits 0"
+
+runs:
+  using: "docker"
+  image: "docker://ghcr.io/neurotic-hedgehogs/hungry@sha256:f10368b56f1f0b33a37e0468fb24cc2f130314488be89015cc67e744f4dbb180"
+  env:
+    HEDGEHOGS_API_KEY: ${{ inputs.api-key }}
+    HEDGEHOGS_API_URL: ${{ inputs.api-url }}
+    GITHUB_TOKEN: ${{ inputs.github-token }}
