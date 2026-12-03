@@ -49,7 +49,7 @@ outputs:
 
 runs:
   using: "docker"
-  image: "docker://ghcr.io/neurotic-hedgehogs/hungry@sha256:0295e45cb852308abd280185a333c7fb01ae9d753277aaee32d799a84fa645e7"
+  image: "docker://ghcr.io/neurotic-hedgehogs/hungry@sha256:36e35ed0e6ad1c390ae2d2da37f876f809a91b0b1559f8389a0ef328c902ea37"
   env:
     HEDGEHOGS_API_KEY: ${{ inputs.api-key }}
     HEDGEHOGS_API_URL: ${{ inputs.api-url }}
