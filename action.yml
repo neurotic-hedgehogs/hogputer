@@ -8,6 +8,10 @@ inputs:
   api-key:
     description: "Your Neurotic Hedgehogs API key. Store it as the HEDGEHOGS_API_KEY repository secret."
     required: true
+  mode:
+    description: "gate (on pull requests) or evolve (nightly pack training)."
+    required: false
+    default: "gate"
   api-url:
     description: "Neurotic Hedgehogs API base URL."
     required: false
@@ -49,4 +53,5 @@ runs:
   env:
     HEDGEHOGS_API_KEY: ${{ inputs.api-key }}
     HEDGEHOGS_API_URL: ${{ inputs.api-url }}
+    HEDGEHOGS_MODE: ${{ inputs.mode }}
     GITHUB_TOKEN: ${{ inputs.github-token }}
